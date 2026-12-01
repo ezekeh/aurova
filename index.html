@@ -6,10 +6,48 @@
   <title>Aurova Venture | Your Natural Brilliance Starts Here</title>
   <meta name="description" content="Aurova Venture: elegance in every drop. Nigerian haircare, carrier oils and essential oils, from Herbal Revive Shampoo and Scalp Restore Oil to Rosemary and Tea Tree Oil. Order on WhatsApp." />
   <meta name="theme-color" content="#2B1A24" />
+
+  <!-- Link previews on WhatsApp, Instagram, Facebook and X.
+       TODO: once the site has a domain, change both image URLs to the full address,
+       e.g. https://your-domain.com/images/og-image.jpg, and add <meta property="og:url">. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Aurova Venture" />
+  <meta property="og:title" content="Aurova Venture | Haircare, carrier oils & essential oils" />
+  <meta property="og:description" content="Elegance in every drop. Shampoos, conditioners, hair butters, Scalp Restore Oil, carrier oils and essential oils. Order on WhatsApp." />
+  <meta property="og:image" content="images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Aurova Venture logo beside Herbal Revive Shampoo and Hair Butter Leave-In" />
+  <meta property="og:locale" content="en_NG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="images/og-image.jpg" />
+  <link rel="apple-touch-icon" href="images/logo/apple-touch-icon.png" />
+
+  <link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:ital,wght@1,400&family=Roboto:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Montserrat:ital,wght@1,400&family=Roboto:wght@500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Business details for search engines (products are added by js/main.js) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "name": "Aurova Venture",
+    "slogan": "Elegance in every drop",
+    "description": "Nigerian beauty and personal-care brand: haircare treatments, hair growth oils, shampoos, conditioners, hair butters, hair mists, essential oils, carrier oils, perfumes and creams.",
+    "email": "aurovaventure35@gmail.com",
+    "logo": "images/logo/aurova-mark.svg",
+    "image": "images/og-image.jpg",
+    "areaServed": "NG",
+    "address": { "@type": "PostalAddress", "addressCountry": "NG" },
+    "sameAs": [
+      "https://www.instagram.com/aurovaventure.26",
+      "https://www.tiktok.com/@aurova.venture"
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20244%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220.7%22%20y1%3D%220%22%20x2%3D%220.2%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23B07C14%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23DDA634%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22d%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D9A131%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F0C043%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23f)%22%20d%3D%22M100%207C131%2017%20151%2045%20148%2076C146%20110%20121%20133%2099%20155C78%20176%2063%20205%2056%20238C33%20228%208%20205%208%20172C8%20138%2034%20110%2056%2084C74%2060%2095%2035%20100%207Z%22%2F%3E%3Cpath%20fill%3D%22url(%23d)%22%20d%3D%22M172%20140C182%20157%20214%20180%20214%20200A41%2041%200%200%201%20132%20200C132%20180%20162%20157%20172%20140Z%22%2F%3E%3C%2Fsvg%3E" />
 </head>
 <body>
@@ -117,9 +155,13 @@
             alt="Aurova Venture Herbal Revive Shampoo and Hair Butter Leave-In, surrounded by rosemary, mint, avocado and a swatch of butter, with a Hydra Mist Spray 250 ml product card priced at ₦5,000"
             fetchpriority="high" />
 
+          <!-- Desktop/tablet: makes the product card printed on the photo clickable -->
+          <button type="button" class="hero-hotspot" data-add="hydra-mist"
+            aria-label="Add Hydra Mist Spray 250 ml (₦5,000) to cart"></button>
+
           <!-- Mobile only: a live version of the product card that is baked into the photo -->
           <div class="hero-product" aria-label="Featured product">
-            <span class="hero-product-thumb"><img src="images/products/hydra-mist-spray.jpg" alt="" width="896" height="1200" /></span>
+            <span class="hero-product-thumb"><img src="images/products/hydra-mist-thumb.jpg" alt="" width="192" height="192" loading="lazy" /></span>
             <div class="hero-product-info">
               <strong>Hydra Mist Spray</strong>
               <small>250 ml · Hair mist</small>
@@ -155,6 +197,10 @@
           <div class="progress" aria-hidden="true"><span id="cat-progress"></span></div>
           <span class="carousel-count" id="cat-count">06 categories</span>
           <div class="arrows">
+            <button class="arrow" id="cat-pause" aria-pressed="false" aria-label="Pause the moving categories" hidden>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" /></svg>
+            </button>
             <button class="arrow" data-scroll="#cat-track" data-dir="-1" aria-label="Previous categories">
               <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></svg>
             </button>
@@ -301,6 +347,22 @@
             </button>
           </div>
         </div>
+
+        <!-- How ordering works (sets expectations before the WhatsApp chat) -->
+        <ol class="steps reveal" aria-label="How ordering works">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div><strong>Pick your products</strong><p>Add items and sizes to your cart, or tap any line in the price list.</p></div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div><strong>Send it on WhatsApp</strong><p>Your whole order goes to us in one message, with the prices.</p></div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <div><strong>We confirm &amp; deliver</strong><p>We confirm availability, your delivery charge and payment, then send it your way.</p></div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -468,6 +530,14 @@
       <button class="link-btn" id="cart-clear">Clear cart</button>
     </div>
   </aside>
+
+  <!-- ================= PRODUCT DETAILS ================= -->
+  <dialog class="quickview" id="quickview" aria-labelledby="qv-name">
+    <button type="button" class="lightbox-close qv-close" id="qv-close" aria-label="Close product details">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <div class="qv-body" id="qv-body"><!-- filled by js/main.js --></div>
+  </dialog>
 
   <!-- ================= PHOTO VIEWER ================= -->
   <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">

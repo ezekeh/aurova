@@ -72,6 +72,33 @@ const PRODUCTS = [
   { id: "tea-tree-oil",     name: "Tea Tree Oil",     type: "Essential oil", group: "essential", collection: "essential", variants: [{ size: null, price: 7000 }], image: null, shape: "dropper", tint: "amber", short: "TEA TREE" },
 ];
 
+/* ---------------------------------------------------------
+   Product details shown in the product window (click a product).
+   Benefit words come from the product labels. Scalp Restore Oil's
+   wording is from the real bottle in the customer photos.
+   TODO (owner): check each line. You can add:
+     ingredients: "…"   (only confirmed ingredients; customers with allergies rely on this)
+     use: "…"           (how to use)
+   --------------------------------------------------------- */
+const DETAILS = {
+  "herbal-revive-shampoo":      { benefits: ["Cleanses", "Nourishes", "Revitalizes"], about: "A herbal shampoo for a clean, refreshed scalp and soft, revived hair." },
+  "hydrating-silk-conditioner": { benefits: ["Softens", "Nourishes", "Restores"], about: "A hydrating conditioner that leaves hair soft and silky after every wash." },
+  "deep-moisture-conditioner":  { benefits: ["Moisturizes", "Repairs", "Revives"], about: "A rich deep conditioner for dry, thirsty hair." },
+  "hydra-seal-gel":             { benefits: ["Hydrates", "Seals", "Revives"], about: "A hair gel that hydrates your hair and seals in moisture." },
+  "root-revival-butter":        { benefits: ["Moisturizes", "Repairs", "Revives"], about: "A rich leave-in hair butter that moisturizes and softens hair. For all hair types." },
+  "hydra-mist":                 { benefits: ["Hydrates", "Moisturizes", "Revives"], about: "A light hydrating hair mist to refresh and moisturize your hair any time of day." },
+  "scalp-restore-oil":          { benefits: ["Scalp care", "Dandruff & scalp issues"], about: "A scalp treatment oil for dandruff and scalp issues, with a fine nozzle that reaches right to the scalp. Comes in 30 ml, 50 ml and 100 ml.",
+                                  ingredients: "Ayurvedic herbs & essential oils" },
+  "coconut-nourish-oil":        { benefits: ["Nourishes", "Evens tone", "Revitalizes"], about: "A nourishing coconut oil. For all skin types." },
+  "carrot-glow-oil":            { benefits: ["Nourishes", "Evens tone", "Revitalizes"], about: "A carrot oil for a healthy, even glow. For all skin types." },
+};
+/* Shown when a product has no details yet (general, true for each kind of oil) */
+const GENERIC_ABOUT = {
+  hair: "Part of our haircare range. Ask us on WhatsApp which routine suits your hair.",
+  carrier: "A carrier oil: use it on its own, or to dilute essential oils before applying them.",
+  essential: "An essential oil. Essential oils are strong, so mix a few drops with a carrier oil before use.",
+};
+
 /* =========================================================
    Helpers
    ========================================================= */
@@ -103,7 +130,7 @@ function labelSVG(x, y, w, h, short) {
     <rect class="ph-label" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>
     <path class="ph-ink" transform="translate(${cx} ${y + 9})" d="M0-5.5c1.7 2.6 3.4 4.3 3.4 6.4a3.4 3.4 0 0 1-6.8 0c0-2.1 1.7-3.8 3.4-6.4z"/>
     <text class="ph-ink" x="${cx}" y="${y + 21}" text-anchor="middle" font-family="Poppins, sans-serif" font-size="4.4" letter-spacing=".6">AUROVA</text>
-    <text class="ph-ink" x="${cx}" y="${y + 21 + size + 5}" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="${size.toFixed(2)}">${esc(short)}</text>
+    <text class="ph-ink" x="${cx}" y="${y + 21 + size + 5}" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="${size.toFixed(2)}">${esc(short)}</text>
     <rect class="ph-ink" x="${cx - w * 0.3}" y="${y + h - 8}" width="${w * 0.6}" height="1.4" rx=".7" opacity=".35"/>`;
 }
 
@@ -228,9 +255,21 @@ function setupCarousel() {
 
   // ----- autoplay -----
   let pos = 0, last = 0, resumeAt = 0;
-  let hovering = false, holding = false, focused = false, inView = true;
+  let hovering = false, holding = false, focused = false, inView = true, userPaused = false;
   const pauseFor = (ms) => { resumeAt = Math.max(resumeAt, performance.now() + ms); };
-  const isPaused = (now) => hovering || holding || focused || !inView || now < resumeAt;
+  const isPaused = (now) => userPaused || hovering || holding || focused || !inView || now < resumeAt;
+
+  // Pause / play button (moving content must be stoppable)
+  const pauseBtn = $("#cat-pause");
+  if (auto && pauseBtn) {
+    pauseBtn.hidden = false;
+    pauseBtn.addEventListener("click", () => {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute("aria-pressed", String(userPaused));
+      pauseBtn.setAttribute("aria-label", userPaused ? "Play the moving categories" : "Pause the moving categories");
+      pauseBtn.classList.toggle("is-paused", userPaused);
+    });
+  }
 
   track.addEventListener("scroll", () => {
     update();
@@ -339,12 +378,13 @@ function renderProducts() {
         </button>
         <span class="group-tag">${esc(GROUPS[p.group])}</span>
         ${media(p)}
+        <button class="qv-trigger" data-quickview="${p.id}" aria-label="View details of ${esc(p.name)}"></button>
         <button class="add-btn" data-add="${p.id}" aria-label="Add ${esc(fullName(p, v))} to cart">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M12 11v5M9.5 13.5h5"/></svg>
         </button>
       </div>
       <div class="product-info">
-        <h3>${esc(p.name)}<small>${esc(sub)}</small></h3>
+        <h3><button class="qv-name" data-quickview="${p.id}">${esc(p.name)}</button><small>${esc(sub)}</small></h3>
         ${v.price != null
           ? `<span class="price">${money(v.price)}</span>`
           : `<span class="price is-request">Price on request</span>`}
@@ -509,6 +549,76 @@ function renderCart() {
   syncAddButtons();
 }
 
+/* Product details window (a native <dialog>) */
+let qvId = null, qvVi = 0;
+const WA_ICON = `<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="wa-bubble" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Z"/><path class="wa-phone" d="M9 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.6.7.5 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4l-.4-.3-2-1c-.3-.1-.5-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5v-.5L9 7.3Z"/></svg>`;
+
+function openQuickView(id) {
+  if (!byId(id)) return;
+  qvId = id;
+  qvVi = selectedVariant[id] ?? 0;
+  renderQuickView();
+  const dlg = $("#quickview");
+  if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); }
+  $("#qv-name").focus(); // announce the product name instead of ringing the close button
+}
+
+function renderQuickView() {
+  const p = byId(qvId), v = p.variants[qvVi], d = DETAILS[p.id] || {};
+  const about = d.about || GENERIC_ABOUT[p.group] || "";
+  const sizes = p.variants.length > 1
+    ? `<div class="qv-sizes" role="group" aria-label="Choose a size">${p.variants.map((x, j) =>
+        `<button class="size ${j === qvVi ? "is-active" : ""}" data-qv-size="${j}" aria-pressed="${j === qvVi}">${esc(x.size)} · ${money(x.price)}</button>`).join("")}</div>`
+    : "";
+  $("#qv-body").innerHTML = `
+    <div class="qv-media">${media(p).replace('loading="lazy"', 'loading="eager"')}</div>
+    <div class="qv-info">
+      <span class="qv-group">${esc(GROUPS[p.group])}</span>
+      <h2 id="qv-name" tabindex="-1">${esc(p.name)}</h2>
+      <p class="qv-sub">${esc([p.type, v.size].filter(Boolean).join(" · "))}</p>
+      <p class="qv-price">${v.price != null ? money(v.price) : "Price on request"}</p>
+      ${d.benefits ? `<ul class="qv-benefits">${d.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+      ${about ? `<p class="qv-about">${esc(about)}</p>` : ""}
+      ${d.ingredients ? `<p class="qv-line"><strong>Infused with:</strong> ${esc(d.ingredients)}</p>` : ""}
+      ${d.use ? `<p class="qv-line"><strong>How to use:</strong> ${esc(d.use)}</p>` : ""}
+      ${sizes}
+      <div class="qv-actions">
+        <button class="btn btn-dark" data-add="${p.id}" data-vi="${qvVi}">Add to cart · ${v.price != null ? money(v.price) : "Ask"}</button>
+        <button class="btn btn-ghost btn-wa" data-enquire="${p.id}">${WA_ICON} Ask on WhatsApp</button>
+      </div>
+      <p class="qv-note">Delivery charge depends on your location and is confirmed on WhatsApp.</p>
+    </div>`;
+}
+
+/* Product data for search engines (generated from PRODUCTS so it never goes out of date) */
+function addProductSchema() {
+  const base = location.href.split("#")[0].replace(/[^/]*$/, "");
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Aurova Venture products",
+    itemListElement: PRODUCTS.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Product",
+        name: p.name,
+        brand: { "@type": "Brand", name: "Aurova Venture" },
+        category: GROUPS[p.group],
+        description: (DETAILS[p.id] && DETAILS[p.id].about) || GENERIC_ABOUT[p.group],
+        ...(p.image ? { image: base + p.image } : {}),
+        offers: p.variants.filter((v) => v.price != null).map((v) => ({
+          "@type": "Offer", priceCurrency: "NGN", price: v.price, ...(v.size ? { name: v.size } : {}),
+        })),
+      },
+    })),
+  };
+  const s = document.createElement("script");
+  s.type = "application/ld+json";
+  s.textContent = JSON.stringify(list);
+  document.head.appendChild(s);
+}
+
 /* Photo viewer for customer results (a native <dialog>) */
 function openLightbox(src, alt = "") {
   const dlg = $("#lightbox");
@@ -521,6 +631,7 @@ function openLightbox(src, alt = "") {
 
 function openCart() {
   const drawer = $("#cart"), overlay = $("#overlay");
+  $("#toast").classList.remove("is-visible"); // don't cover the checkout button
   overlay.hidden = false;
   requestAnimationFrame(() => overlay.classList.add("is-open"));
   drawer.classList.add("is-open");
@@ -640,7 +751,18 @@ function bindEvents() {
     if (!t) return;
     const d = t.dataset;
 
-    if (d.lightbox) {
+    // Inside the product window: close it first so the toast / WhatsApp message is visible
+    const qv = $("#quickview");
+    if (qv.open && qv.contains(t) && (d.add || d.enquire)) qv.close();
+
+    if (d.quickview) {
+      openQuickView(d.quickview);
+    } else if (d.qvSize != null) {
+      qvVi = Number(d.qvSize);
+      selectedVariant[qvId] = qvVi; // keep the product card's size in step
+      renderQuickView();
+      renderProducts();
+    } else if (d.lightbox) {
       openLightbox(d.lightbox, d.alt);
     } else if (d.add) {
       const p = byId(d.add);
@@ -691,6 +813,11 @@ function bindEvents() {
   $("#lightbox-close").addEventListener("click", () => lightbox.close());
   lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
 
+  // Product window: close button or click on the backdrop (Escape is built in)
+  const qv = $("#quickview");
+  $("#qv-close").addEventListener("click", () => qv.close());
+  qv.addEventListener("click", (e) => { if (e.target === qv) qv.close(); });
+
   $("#cart-open").addEventListener("click", openCart);
   $("#cart-close").addEventListener("click", closeCart);
   $("#overlay").addEventListener("click", closeCart);
@@ -728,4 +855,5 @@ setupCarousel();
 setupHeader();
 setupReveal();
 bindEvents();
+addProductSchema();
 $("#year").textContent = new Date().getFullYear();
