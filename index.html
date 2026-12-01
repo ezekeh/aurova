@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurova Venture | Your Natural Brilliance Starts Here</title>
+  <meta name="description" content="Aurova Venture: elegance in every drop. Nigerian haircare, carrier oils and essential oils, from Herbal Revive Shampoo and Scalp Restore Oil to Rosemary and Tea Tree Oil. Order on WhatsApp." />
+  <meta name="theme-color" content="#2B1A24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:ital,wght@1,400&family=Roboto:wght@400;500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20244%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220.7%22%20y1%3D%220%22%20x2%3D%220.2%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23B07C14%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23DDA634%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22d%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D9A131%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F0C043%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23f)%22%20d%3D%22M100%207C131%2017%20151%2045%20148%2076C146%20110%20121%20133%2099%20155C78%20176%2063%20205%2056%20238C33%20228%208%20205%208%20172C8%20138%2034%20110%2056%2084C74%2060%2095%2035%20100%207Z%22%2F%3E%3Cpath%20fill%3D%22url(%23d)%22%20d%3D%22M172%20140C182%20157%20214%20180%20214%20200A41%2041%200%200%201%20132%20200C132%20180%20162%20157%20172%20140Z%22%2F%3E%3C%2Fsvg%3E" />
+</head>
+<body>
+
+  <!-- Aurova Venture logo mark, traced from the original logo. Reused below with <use href="#aurova-mark">. -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="aurova-gold-flame" x1="0.7" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#B07C14"/><stop offset="1" stop-color="#DDA634"/></linearGradient><linearGradient id="aurova-gold-drop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A131"/><stop offset="1" stop-color="#F0C043"/></linearGradient>
+      <symbol id="aurova-mark" viewBox="0 0 220 244">
+        <path fill="url(#aurova-gold-flame)" d="M100 7C131 17 151 45 148 76C146 110 121 133 99 155C78 176 63 205 56 238C33 228 8 205 8 172C8 138 34 110 56 84C74 60 95 35 100 7Z" />
+        <path fill="url(#aurova-gold-drop)" d="M172 140C182 157 214 180 214 200A41 41 0 0 1 132 200C132 180 162 157 172 140Z" />
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Aurova Venture home">
+        <svg class="brand-mark" viewBox="0 0 220 244" aria-hidden="true"><use href="#aurova-mark" /></svg>
+        <span class="brand-text">
+          <strong>AUROVA</strong>
+          <small>VENTURE</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#top" class="is-active">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#prices">Price List</a>
+        <a href="#results">Reviews</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-pill">
+          <span class="visually-hidden">Search products</span>
+          <input type="search" id="search" placeholder="Search..." autocomplete="off" />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        </label>
+        <button class="icon-btn cart-btn" id="cart-open" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Elegance in every drop</span>
+          <h1>Your natural brilliance <span class="hl">starts here.</span></h1>
+          <p class="hero-lead">
+            Shampoos, conditioners, hair butters, scalp oils, carrier oils and essential oils, thoughtfully
+            developed to make everyday self-care simple, enjoyable and accessible.
+          </p>
+          <div class="hero-ctas">
+            <a href="#shop" class="btn btn-sage">Shop now</a>
+            <button type="button" class="btn btn-dark btn-wa"
+              data-whatsapp-text="Hello Aurova Venture! 👋 I'm on your website and I'd like to make an order. Please, what products are available today?">
+              <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="wa-bubble" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Z" />
+                <path class="wa-phone" d="M9 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.6.7.5 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4l-.4-.3-2-1c-.3-.1-.5-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5v-.5L9 7.3Z" />
+              </svg>
+              Chat on WhatsApp
+            </button>
+          </div>
+
+          <div class="hero-mini">
+            <a href="#results" class="mini-card mini-card-proof">
+              <span class="avatar-stack" aria-hidden="true">
+                <img src="images/testimonials/avatar-1.jpg" alt="" width="160" height="160" />
+                <img src="images/testimonials/avatar-2.jpg" alt="" width="160" height="160" />
+                <img src="images/testimonials/avatar-3.jpg" alt="" width="160" height="160" />
+              </span>
+              <span>
+                <strong>Real Results</strong>
+                <small>See customer reviews</small>
+              </span>
+            </a>
+            <a href="#prices" class="mini-card mini-card-dark">
+              <span>
+                <strong>Price List</strong>
+                <small>All prices in ₦</small>
+              </span>
+              <span class="mini-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <img
+            src="images/hero.jpg"
+            width="2400" height="1792"
+            alt="Aurova Venture Herbal Revive Shampoo and Hair Butter Leave-In, surrounded by rosemary, mint, avocado and a swatch of butter, with a Hydra Mist Spray 250 ml product card priced at ₦5,000"
+            fetchpriority="high" />
+
+          <!-- Mobile only: a live version of the product card that is baked into the photo -->
+          <div class="hero-product" aria-label="Featured product">
+            <span class="hero-product-thumb"><img src="images/products/hydra-mist-spray.jpg" alt="" width="896" height="1200" /></span>
+            <div class="hero-product-info">
+              <strong>Hydra Mist Spray</strong>
+              <small>250 ml · Hair mist</small>
+              <span class="hero-product-price">₦5,000</span>
+            </div>
+            <button type="button" class="hero-product-add" data-add="hydra-mist" aria-label="Add Hydra Mist Spray to cart">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+    <section class="section categories" id="categories" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="section-head split">
+          <div>
+            <h2 id="cat-title">Categories</h2>
+            <a href="#shop" class="btn btn-sage btn-sm">View all</a>
+          </div>
+          <p class="statement">
+            From <b>haircare treatments</b> to nourishing <b>carrier oils</b> and pure <b>essential oils</b>.
+            Nature-inspired care, made to help you feel confident, beautiful and comfortable.
+          </p>
+        </div>
+
+        <div class="carousel" id="cat-track" tabindex="0" aria-label="Product categories">
+          <!-- filled by js/main.js -->
+        </div>
+
+        <div class="carousel-foot">
+          <div class="progress" aria-hidden="true"><span id="cat-progress"></span></div>
+          <span class="carousel-count" id="cat-count">06 categories</span>
+          <div class="arrows">
+            <button class="arrow" data-scroll="#cat-track" data-dir="-1" aria-label="Previous categories">
+              <svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" /></svg>
+            </button>
+            <button class="arrow arrow-dark" data-scroll="#cat-track" data-dir="1" aria-label="Next categories">
+              <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LATEST ARRIVALS ================= -->
+    <section class="section arrivals" id="shop" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="section-head row">
+          <h2 id="shop-title">Shop Our Range</h2>
+          <div class="filters" role="group" aria-label="Filter products">
+            <span class="product-count" id="product-count">15 products</span>
+            <button class="chip chip-extra" id="filter-extra" data-clear-filter hidden aria-label="Clear filter">
+              <span></span> <b aria-hidden="true">×</b>
+            </button>
+            <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" data-filter="group:hair" aria-pressed="false">Hair Care</button>
+            <button class="chip" data-filter="group:carrier" aria-pressed="false">Carrier Oils</button>
+            <button class="chip" data-filter="group:essential" aria-pressed="false">Essential Oils</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <!-- filled by js/main.js -->
+        </div>
+        <div class="more-wrap" id="more-wrap"><!-- "show more" cluster, filled by js/main.js --></div>
+        <p class="empty-state" id="empty-state" hidden>No products match your search.</p>
+      </div>
+    </section>
+
+    <!-- ================= REAL RESULTS (testimonials) ================= -->
+    <!-- To add a review photo: put it in images/testimonials/ and copy one of the
+         .result-tile buttons below. Only use real customer photos and messages. -->
+    <section class="section results" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-head results-head">
+          <div>
+            <span class="results-kicker">Customer stories</span>
+            <h2 id="results-title">Real Results</h2>
+          </div>
+          <p>Unfiltered photos and messages from our customers, shared with us on WhatsApp.</p>
+          <button type="button" class="btn btn-sage btn-sm" data-explore="group:hair" data-label="Hair Care">Shop hair care</button>
+        </div>
+
+        <div class="results-grid">
+          <article class="review-card reveal">
+            <header class="review-head">
+              <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="wa-bubble" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Z" />
+                <path class="wa-phone" d="M9 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.6.7.5 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4l-.4-.3-2-1c-.3-.1-.5-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5v-.5L9 7.3Z" />
+              </svg>
+              <span><strong>Customer review</strong><small>Sent to us on WhatsApp</small></span>
+            </header>
+
+            <span class="review-mark" aria-hidden="true">&ldquo;</span>
+            <!-- Word for word from the customer's message -->
+            <div class="chat">
+              <p class="bubble">Mama<br />Goodmorning<br /><br />Your Hair growth products works like magic Omor 😭<time>09:06</time></p>
+              <p class="bubble">My hair is fulllllllll<time>09:06</time></p>
+            </div>
+
+            <button type="button" class="link-btn review-proof"
+              data-lightbox="images/testimonials/review-whatsapp.jpg"
+              data-alt="Screenshot of the customer's original WhatsApp message">View original message</button>
+          </article>
+
+          <button type="button" class="result-tile tile-tall reveal" data-lightbox="images/testimonials/customer-1.jpg"
+            data-alt="Aurova Venture customer showing full, voluminous natural hair">
+            <img src="images/testimonials/customer-1.jpg" width="720" height="1280" loading="lazy"
+              alt="Aurova Venture customer showing full, voluminous natural hair" />
+            <span class="result-chip">Real customer</span>
+          </button>
+          <button type="button" class="result-tile reveal" data-lightbox="images/testimonials/customer-2.jpg"
+            data-alt="Smiling Aurova Venture customer with a full natural afro">
+            <img src="images/testimonials/customer-2.jpg" width="900" height="1200" loading="lazy" style="object-position: 50% 42%"
+              alt="Smiling Aurova Venture customer with a full natural afro" />
+            <span class="result-chip">Real customer</span>
+          </button>
+          <button type="button" class="result-tile tile-tall reveal" data-lightbox="images/testimonials/customer-3.jpg"
+            data-alt="Aurova Venture customer seen from behind, showing long, healthy hair">
+            <img src="images/testimonials/customer-3.jpg" width="576" height="764" loading="lazy" style="object-position: 50% 62%"
+              alt="Aurova Venture customer seen from behind, showing long, healthy hair" />
+            <span class="result-chip">Real customer</span>
+          </button>
+          <button type="button" class="result-tile reveal" data-lightbox="images/testimonials/customer-4.jpg"
+            data-alt="Aurova Venture customer seen from behind, long natural hair styled with a braid">
+            <img src="images/testimonials/customer-4.jpg" width="810" height="1080" loading="lazy" style="object-position: 50% 58%"
+              alt="Aurova Venture customer seen from behind, long natural hair styled with a braid" />
+            <span class="result-chip">Real customer</span>
+          </button>
+        </div>
+
+        <div class="ambassador reveal">
+          <span class="ambassador-photo">
+            <img src="images/testimonials/ambassador.jpg" width="600" height="600" loading="lazy"
+              alt="Mrs. Glory Isaac Victory, Lead Brand Ambassador of Aurova Venture" />
+          </span>
+          <div class="ambassador-text">
+            <span class="ambassador-role">Lead Brand Ambassador</span>
+            <strong>Mrs. Glory Isaac Victory</strong>
+            <p>Representing natural beauty and wellness.</p>
+          </div>
+          <button type="button" class="btn btn-dark btn-sm btn-wa"
+            data-whatsapp-text="Hello Aurova Venture! I saw the customer results on your website and I'd like to start my own hair journey. What do you recommend for me?">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path class="wa-bubble" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Z" />
+              <path class="wa-phone" d="M9 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.6.7.5 0 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4l-.4-.3-2-1c-.3-.1-.5-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5v-.5L9 7.3Z" />
+            </svg>
+            Start your hair journey
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICE LIST ================= -->
+    <section class="section prices" id="prices" aria-labelledby="prices-title">
+      <div class="container">
+        <div class="prices-card reveal">
+          <div class="prices-head">
+            <svg class="prices-mark" viewBox="0 0 220 244" aria-hidden="true"><use href="#aurova-mark" /></svg>
+            <span class="prices-tagline">Elegance in every drop</span>
+            <h2 id="prices-title">Price List</h2>
+            <p>Tap any item to add it to your cart, then send your order on WhatsApp.</p>
+          </div>
+
+          <div class="price-list" id="price-list">
+            <!-- filled by js/main.js -->
+          </div>
+
+          <div class="prices-foot">
+            <a href="images/price-list.jpg" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Printable price list
+            </a>
+            <button type="button" class="btn btn-dark btn-sm" data-whatsapp-general>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z" /></svg>
+              Order on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY AUROVA ================= -->
+    <section class="section why" id="about" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head why-head">
+          <h2 id="why-title">Why Aurova</h2>
+          <p>
+            We pay attention to the products we make, the ingredients we work with and the
+            experience we give our customers, because caring for yourself should feel good
+            from the first drop.
+          </p>
+          <a href="#mission" class="btn btn-sage btn-sm">About us</a>
+        </div>
+
+        <div class="features">
+          <article class="feature reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z" /><path d="M5 19 13 11" /></svg>
+            </span>
+            <h3>Natural<br />Ingredients</h3>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3" /><path d="M7.5 14h9" /></svg>
+            </span>
+            <h3>Premium<br />Quality</h3>
+          </article>
+          <article class="feature reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z" /><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z" /></svg>
+            </span>
+            <h3>Healthy Hair,<br />Confident You</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MISSION & VISION ================= -->
+    <section class="section mv" id="mission" aria-label="Mission and vision">
+      <div class="container mv-grid">
+        <article class="mv-card reveal">
+          <span class="mv-tag">Our Mission</span>
+          <p>To provide thoughtfully developed haircare, fragrance and personal-care products that make self-care easier, more enjoyable and accessible to our customers.</p>
+        </article>
+        <figure class="mv-photo reveal">
+          <img src="images/lifestyle/aurova-range.jpg" width="810" height="1080" loading="lazy"
+            alt="Smiling woman holding Aurova Venture Hydrating Silk Conditioner, Herbal Revive Shampoo, Carrot Glow Oil and Scalp Restore Oil" />
+        </figure>
+        <article class="mv-card mv-card-dark reveal">
+          <span class="mv-tag">Our Vision</span>
+          <p>To build a trusted beauty and personal-care brand recognized for quality, creativity, customer satisfaction and innovation, in Nigeria and beyond.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="newsletter">
+        <h2>Sign Up To Our Newsletter</h2>
+        <p>Be the first to hear about new arrivals, special offers and self-care tips from Aurova Venture.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="visually-hidden" for="nl-email">Email address</label>
+          <input id="nl-email" type="email" placeholder="Your email" required />
+          <button type="submit" class="btn btn-sage btn-sm">Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand brand-light" aria-label="Aurova Venture home">
+            <svg class="brand-mark" viewBox="0 0 220 244" aria-hidden="true"><use href="#aurova-mark" /></svg>
+            <span class="brand-text"><strong>AUROVA</strong><small>VENTURE</small></span>
+          </a>
+          <p class="footer-tagline">elegance in every drop!</p>
+          <p>Your Natural Brilliance Starts Here.</p>
+          <p class="muted">A growing Nigerian beauty and personal-care brand.</p>
+          <button type="button" class="btn btn-sage btn-sm" data-whatsapp-general>Chat with us</button>
+        </div>
+
+        <div>
+          <h3>Useful Links</h3>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#prices">Price List</a></li>
+            <li><a href="#results">Customer Reviews</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Contact Us</h3>
+          <ul>
+            <li><a href="mailto:aurovaventure35@gmail.com">aurovaventure35@gmail.com</a></li>
+            <li><a href="https://wa.me/message/L7LZMISS2E53L1" target="_blank" rel="noopener">WhatsApp Business</a></li>
+            <li>Location: Nigeria</li>
+            <li class="muted">Delivery: contact us to confirm available locations and charges.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Follow Us</h3>
+          <ul class="socials">
+            <li>
+              <a href="https://www.instagram.com/aurovaventure.26?bqrl=MWRqZmN4ZW1xNW5uMQ==" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" /></svg>
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@aurova.venture" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" /><path d="M14 3c.5 2.8 2.3 4.5 5 4.8" /></svg>
+                TikTok
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/message/L7LZMISS2E53L1" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z" /><path d="M9 9.5c.3 2.3 2.2 4.2 4.5 4.5l1-1.2 2 .9c-.3 1.2-1.3 1.8-2.5 1.6A7 7 0 0 1 8.2 9.5C8 8.3 8.6 7.3 9.8 7l.9 2-1.7.5Z" /></svg>
+                WhatsApp
+              </a>
+            </li>
+            <!-- TODO: add Facebook once the page URL is available
+            <li><a href="FACEBOOK_URL" target="_blank" rel="noopener">Facebook</a></li>
+            -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Aurova Venture. All rights reserved.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cart" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button class="icon-btn" id="cart-close" aria-label="Close cart">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-empty" id="cart-empty">
+      <p>Your cart is empty.</p>
+      <a href="#shop" class="btn btn-sage btn-sm" data-close-cart>Browse products</a>
+    </div>
+    <div class="cart-foot" id="cart-foot">
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">₦0</strong>
+      </div>
+      <p class="cart-note" id="cart-note"></p>
+      <button class="btn btn-dark btn-block" id="checkout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20Z" /></svg>
+        Checkout on WhatsApp
+      </button>
+      <button class="link-btn" id="cart-clear">Clear cart</button>
+    </div>
+  </aside>
+
+  <!-- ================= PHOTO VIEWER ================= -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+    <img id="lightbox-img" alt="" />
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
